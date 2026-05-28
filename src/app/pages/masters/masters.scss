@@ -1,0 +1,78 @@
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+h1 {
+  margin: 0 0 18px;
+}
+
+.tab-content {
+  display: grid;
+  gap: 18px;
+  padding: 22px 0;
+}
+
+mat-card {
+  border-radius: 8px;
+}
+
+.form-card {
+  padding: 20px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: minmax(240px, 420px) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.two-column {
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+}
+
+.schedule-form {
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+}
+
+form button {
+  min-height: 56px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.record-card {
+  padding: 18px;
+}
+
+.record-card h3 {
+  margin: 0 0 8px;
+  color: #0d3b66;
+}
+
+.record-card p {
+  margin: 4px 0;
+  color: #5d6b78;
+}
+
+.record-card span {
+  display: inline-block;
+  margin-top: 10px;
+  color: #0d3b66;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  form,
+  .two-column,
+  .schedule-form,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,45 @@
+<section class="page">
+  <h1>Patient Registration</h1>
+
+  <mat-card>
+    <form (ngSubmit)="savePatient()">
+      <mat-form-field appearance="outline"><mat-label>Full Name</mat-label><input matInput name="fullName" [(ngModel)]="patient.fullName"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Mobile No</mat-label><input matInput name="mobileNo" [(ngModel)]="patient.mobileNo" (blur)="searchByMobile()"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Email</mat-label><input matInput name="email" [(ngModel)]="patient.email"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Age</mat-label><input matInput type="number" name="age" [(ngModel)]="patient.age"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Gender</mat-label><input matInput name="gender" [(ngModel)]="patient.gender"></mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Disease</mat-label>
+        <mat-select name="diseaseId" [(ngModel)]="patient.diseaseId">
+          @for (item of diseases(); track item.id) {
+            <mat-option [value]="item.id">{{ item.diseaseName }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Location</mat-label>
+        <mat-select name="locationId" [(ngModel)]="patient.locationId">
+          @for (item of locations(); track item.id) {
+            <mat-option [value]="item.id">{{ item.locationName }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Address</mat-label><input matInput name="address" [(ngModel)]="patient.address"></mat-form-field>
+      <button mat-flat-button color="primary">Save Patient</button>
+    </form>
+    @if (message()) {
+      <p>{{ message() }}</p>
+    }
+  </mat-card>
+
+  <mat-card>
+    <h2>Patients</h2>
+    <table mat-table [dataSource]="patients()">
+      <ng-container matColumnDef="fullName"><th mat-header-cell *matHeaderCellDef>Name</th><td mat-cell *matCellDef="let item">{{ item.fullName }}</td></ng-container>
+      <ng-container matColumnDef="mobileNo"><th mat-header-cell *matHeaderCellDef>Mobile</th><td mat-cell *matCellDef="let item">{{ item.mobileNo }}</td></ng-container>
+      <ng-container matColumnDef="email"><th mat-header-cell *matHeaderCellDef>Email</th><td mat-cell *matCellDef="let item">{{ item.email }}</td></ng-container>
+      <tr mat-header-row *matHeaderRowDef="['fullName', 'mobileNo', 'email']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['fullName', 'mobileNo', 'email'];"></tr>
+    </table>
+  </mat-card>
+</section>

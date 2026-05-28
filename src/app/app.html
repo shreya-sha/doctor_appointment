@@ -1,0 +1,33 @@
+<mat-toolbar class="topbar">
+  <a class="brand" routerLink="/">
+    <mat-icon>local_hospital</mat-icon>
+    <span>{{ title() }}</span>
+  </a>
+
+  @if (authService.isLoggedIn()) {
+    <nav>
+      @if (authService.isReceptionist()) {
+        <a mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</a>
+        <a mat-button routerLink="/masters" routerLinkActive="active-link">Masters</a>
+        <a mat-button routerLink="/patients" routerLinkActive="active-link">Patients</a>
+      }
+      @if (authService.isPatient() || authService.isReceptionist()) {
+        <a mat-button routerLink="/appointment-form" routerLinkActive="active-link">Book Appointment</a>
+      }
+      @if (authService.isPatient() || authService.isReceptionist() || authService.isDoctor()) {
+        <a mat-button routerLink="/appointment-list" routerLinkActive="active-link">Appointment List</a>
+      }
+      <a mat-button routerLink="/token-screen" routerLinkActive="active-link">Token</a>
+      <button mat-button (click)="logout()">Logout</button>
+    </nav>
+  } @else {
+    <nav>
+      <a mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a mat-button routerLink="/login" routerLinkActive="active-link">Login</a>
+    </nav>
+  }
+</mat-toolbar>
+
+<main>
+  <router-outlet />
+</main>

@@ -1,0 +1,25 @@
+mat-card {
+  max-width: 1180px;
+  margin: 28px auto;
+  padding: 20px;
+  border-radius: 8px;
+  overflow: auto;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.message {
+  margin: 4px 0 0;
+  color: #607080;
+}
+
+@media (max-width: 900px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}

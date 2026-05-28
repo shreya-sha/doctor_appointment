@@ -1,0 +1,56 @@
+<section class="page">
+  <h1>Token Screen</h1>
+
+  <mat-card class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput type="date" [(ngModel)]="appointmentDate">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Visiting Schedule</mat-label>
+      <mat-select [(ngModel)]="visitingHoursScheduleId">
+        @for (item of schedules(); track item.id) {
+          <mat-option [value]="item.id">{{ item.scheduleName || item.dayName }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button mat-flat-button color="primary" (click)="loadTokens()">Show Tokens</button>
+  </mat-card>
+
+  <mat-card class="current-token">
+    @if (currentToken()) {
+      <span>Current Token</span>
+      <strong>{{ currentToken().tokenNo }}</strong>
+      <p>{{ currentToken().patient?.fullName }}</p>
+    } @else {
+      <span>Current Token</span>
+      <strong>-</strong>
+      <p>{{ message() || 'Select date and schedule.' }}</p>
+    }
+  </mat-card>
+
+  <section class="legend">
+    <span class="legend-current">Current</span>
+    <span class="legend-waiting">Waiting</span>
+    <span class="legend-not-arrived">Not arrived</span>
+    <span class="legend-done">Done</span>
+  </section>
+
+  <section class="token-grid">
+    @for (item of appointments(); track item.id) {
+      <mat-card class="token-card" [class]="getTokenClass(item)">
+        <strong>{{ item.tokenNo }}</strong>
+        <p>{{ item.patient?.fullName || 'Patient' }}</p>
+        <span>{{ getTokenLabel(item) }}</span>
+        @if (item.isLateArrival) {
+          <small><mat-icon>schedule</mat-icon>Late</small>
+        }
+      </mat-card>
+    } @empty {
+      <mat-card class="empty-state">
+        <mat-icon>confirmation_number</mat-icon>
+        <p>No tokens loaded for selected date and schedule.</p>
+      </mat-card>
+    }
+  </section>
+</section>

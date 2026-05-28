@@ -1,0 +1,153 @@
+<section class="page">
+  <h1>Master Setup</h1>
+
+  <mat-tab-group animationDuration="150ms">
+    <mat-tab label="Roles">
+      <section class="tab-content">
+        <mat-card class="form-card">
+          <h2>Create Role</h2>
+          <form (ngSubmit)="saveRole()">
+            <mat-form-field appearance="outline">
+              <mat-label>Role Name</mat-label>
+              <input matInput name="roleName" [(ngModel)]="role.roleName">
+            </mat-form-field>
+            <button mat-flat-button color="primary">Save Role</button>
+          </form>
+        </mat-card>
+
+        <section class="cards">
+          @for (item of roles(); track item.id) {
+            <mat-card class="record-card">
+              <h3>{{ item.roleName }}</h3>
+              <p>Project: {{ item.projectName }}</p>
+              <span>{{ item.isActive ? 'Active' : 'Inactive' }}</span>
+            </mat-card>
+          }
+        </section>
+      </section>
+    </mat-tab>
+
+    <mat-tab label="Users">
+      <section class="tab-content">
+        <mat-card class="form-card">
+          <h2>Create User</h2>
+          <form class="two-column" (ngSubmit)="saveUser()">
+            <mat-form-field appearance="outline"><mat-label>Name</mat-label><input matInput name="fullName" [(ngModel)]="user.fullName"></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Email</mat-label><input matInput name="email" [(ngModel)]="user.email"></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Mobile</mat-label><input matInput name="mobileNo" [(ngModel)]="user.mobileNo"></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Password</mat-label><input matInput name="password" [(ngModel)]="user.password"></mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Role</mat-label>
+              <mat-select name="roleId" [(ngModel)]="user.roleId">
+                @for (item of roles(); track item.id) {
+                  <mat-option [value]="item.id">{{ item.roleName }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <button mat-flat-button color="primary">Save User</button>
+          </form>
+        </mat-card>
+
+        <section class="cards">
+          @for (item of users(); track item.id) {
+            <mat-card class="record-card">
+              <h3>{{ item.fullName }}</h3>
+              <p>{{ item.email }}</p>
+              <p>{{ item.mobileNo }}</p>
+              <span>{{ item.roleName }}</span>
+            </mat-card>
+          }
+        </section>
+      </section>
+    </mat-tab>
+
+    <mat-tab label="Diseases">
+      <section class="tab-content">
+        <mat-card class="form-card">
+          <h2>Create Disease</h2>
+          <form (ngSubmit)="saveDisease()">
+            <mat-form-field appearance="outline"><mat-label>Disease</mat-label><input matInput name="diseaseName" [(ngModel)]="disease.diseaseName"></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Description</mat-label><input matInput name="description" [(ngModel)]="disease.description"></mat-form-field>
+            <button mat-flat-button color="primary">Save Disease</button>
+          </form>
+        </mat-card>
+
+        <section class="cards">
+          @for (item of diseases(); track item.id) {
+            <mat-card class="record-card">
+              <h3>{{ item.diseaseName }}</h3>
+              <p>{{ item.description || 'No description' }}</p>
+              <span>{{ item.isActive ? 'Active' : 'Inactive' }}</span>
+            </mat-card>
+          }
+        </section>
+      </section>
+    </mat-tab>
+
+    <mat-tab label="Locations">
+      <section class="tab-content">
+        <mat-card class="form-card">
+          <h2>Create Location</h2>
+          <form (ngSubmit)="saveLocation()">
+            <mat-form-field appearance="outline"><mat-label>Location</mat-label><input matInput name="locationName" [(ngModel)]="location.locationName"></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Address</mat-label><input matInput name="address" [(ngModel)]="location.address"></mat-form-field>
+            <button mat-flat-button color="primary">Save Location</button>
+          </form>
+        </mat-card>
+
+        <section class="cards">
+          @for (item of locations(); track item.id) {
+            <mat-card class="record-card">
+              <h3>{{ item.locationName }}</h3>
+              <p>{{ item.address || 'No address' }}</p>
+              <span>{{ item.isActive ? 'Active' : 'Inactive' }}</span>
+            </mat-card>
+          }
+        </section>
+      </section>
+    </mat-tab>
+
+    <mat-tab label="Visiting Schedules">
+      <section class="tab-content">
+        <mat-card class="form-card">
+          <h2>Create Visiting Schedule</h2>
+          <form class="schedule-form" (ngSubmit)="saveSchedule()">
+            <mat-form-field appearance="outline">
+              <mat-label>Doctor</mat-label>
+              <mat-select name="doctorUserId" [(ngModel)]="schedule.doctorUserId">
+                @for (item of users(); track item.id) {
+                  <mat-option [value]="item.id">{{ item.fullName }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Location</mat-label>
+              <mat-select name="locationId" [(ngModel)]="schedule.locationId">
+                @for (item of locations(); track item.id) {
+                  <mat-option [value]="item.id">{{ item.locationName }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Day</mat-label><input matInput name="dayName" [(ngModel)]="schedule.dayName"></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Start</mat-label><input matInput type="time" name="startTime" [(ngModel)]="schedule.startTime"></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>End</mat-label><input matInput type="time" name="endTime" [(ngModel)]="schedule.endTime"></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Name</mat-label><input matInput name="scheduleName" [(ngModel)]="schedule.scheduleName"></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Max Patients</mat-label><input matInput type="number" name="maxPatients" [(ngModel)]="schedule.maxPatients"></mat-form-field>
+            <button mat-flat-button color="primary">Save Schedule</button>
+          </form>
+        </mat-card>
+
+        <section class="cards">
+          @for (item of schedules(); track item.id) {
+            <mat-card class="record-card">
+              <h3>{{ item.scheduleName || item.dayName }}</h3>
+              <p>{{ item.doctorUser?.fullName || 'Doctor' }} at {{ item.location?.locationName || 'Location' }}</p>
+              <p>{{ item.dayName }} | {{ item.startTime }} - {{ item.endTime }}</p>
+              <span>Max {{ item.maxPatients }} patients</span>
+            </mat-card>
+          }
+        </section>
+      </section>
+    </mat-tab>
+  </mat-tab-group>
+</section>

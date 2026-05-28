@@ -1,0 +1,45 @@
+<mat-card>
+  <h2>Book Appointment</h2>
+  <form (ngSubmit)="bookAppointment()">
+    <mat-form-field appearance="outline"><mat-label>Date</mat-label><input matInput type="date" name="appointmentDate" [(ngModel)]="appointment.appointmentDate"></mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Doctor</mat-label>
+      <mat-select name="doctorUserId" [(ngModel)]="appointment.doctorUserId">
+        @for (item of getDoctorUsers(); track item.id) {
+          <mat-option [value]="item.id">{{ item.fullName }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Visiting Schedule</mat-label>
+      <mat-select name="visitingHoursScheduleId" [(ngModel)]="appointment.visitingHoursScheduleId">
+        @for (item of schedules(); track item.id) {
+          <mat-option [value]="item.id">{{ item.scheduleName || item.dayName }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    @if (authService.isReceptionist()) {
+      <mat-form-field appearance="outline">
+        <mat-label>Existing Patient</mat-label>
+        <mat-select name="patientId" [(ngModel)]="appointment.patientId" (selectionChange)="selectPatient($event.value)">
+          <mat-option [value]="0">New Patient</mat-option>
+          @for (item of patients(); track item.id) {
+            <mat-option [value]="item.id">{{ item.fullName }} - {{ item.mobileNo }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+
+    @if (authService.isReceptionist() && !appointment.patientId) {
+      <mat-form-field appearance="outline"><mat-label>Patient Name</mat-label><input matInput name="fullName" [(ngModel)]="appointment.patient.fullName"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Mobile No</mat-label><input matInput name="mobileNo" [(ngModel)]="appointment.patient.mobileNo"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Email</mat-label><input matInput name="email" [(ngModel)]="appointment.patient.email"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Age</mat-label><input matInput type="number" name="age" [(ngModel)]="appointment.patient.age"></mat-form-field>
+    }
+
+    <button mat-flat-button color="primary">Book Appointment</button>
+  </form>
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+</mat-card>

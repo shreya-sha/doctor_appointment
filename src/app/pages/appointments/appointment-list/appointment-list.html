@@ -1,0 +1,68 @@
+<mat-card>
+  <header>
+    <div>
+      <h2>Appointments</h2>
+      <p>Use these cards from reception and doctor screens during the visit flow.</p>
+    </div>
+    <div class="filters">
+      <mat-form-field appearance="outline">
+        <mat-label>Date</mat-label>
+        <input matInput type="date" [ngModel]="filterDate" (ngModelChange)="updateDate($event)">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Schedule</mat-label>
+        <mat-select [ngModel]="filterScheduleId" (ngModelChange)="updateSchedule($event)">
+          <mat-option [value]="null">All</mat-option>
+          @for (item of schedules(); track item.id) {
+            <mat-option [value]="item.id">{{ item.scheduleName || item.dayName }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </header>
+
+  <section class="appointment-cards">
+    @for (item of appointments(); track item.id) {
+      <mat-card class="appointment-card" [class]="getStatusClass(item)">
+        <div class="token-badge">
+          <span>Token</span>
+          <strong>{{ item.tokenNo }}</strong>
+        </div>
+
+        <div class="details">
+          <h3>{{ item.patient?.fullName || 'Patient' }}</h3>
+          <p><mat-icon>call</mat-icon>{{ item.patient?.mobileNo || 'No mobile' }}</p>
+          <p><mat-icon>event</mat-icon>{{ item.appointmentDate }}</p>
+          <span class="status">{{ item.status }}</span>
+          @if (item.isLateArrival) {
+            <span class="late-label">Late arrival</span>
+          }
+        </div>
+
+        <div class="card-actions">
+          @if (canMarkReceptionStatus()) {
+            <button mat-stroked-button color="primary" (click)="markArrived(item.id)" [disabled]="item.status === 'Done' || item.status === 'Cancelled'">
+              <mat-icon>how_to_reg</mat-icon>
+              Arrived
+            </button>
+            <button mat-stroked-button color="accent" (click)="markLateArrival(item.id)" [disabled]="item.status === 'Done' || item.status === 'Cancelled'">
+              <mat-icon>schedule</mat-icon>
+              Late
+            </button>
+          }
+          @if (canMarkDone()) {
+            <button mat-flat-button color="primary" (click)="markDone(item.id)" [disabled]="item.status === 'Done' || item.status === 'Cancelled'">
+              <mat-icon>check_circle</mat-icon>
+              Done
+            </button>
+          }
+        </div>
+      </mat-card>
+    } @empty {
+      <div class="empty-state">
+        <mat-icon>event_busy</mat-icon>
+        <p>No appointments found for selected filter.</p>
+      </div>
+    }
+  </section>
+</mat-card>

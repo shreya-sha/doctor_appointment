@@ -1,0 +1,23 @@
+<section class="page">
+  <header>
+    <div>
+      <h1>Dashboard</h1>
+      <p>Track today booking, arrival, done and late-arrival counts.</p>
+    </div>
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput type="date" [(ngModel)]="appointmentDate" (change)="loadDashboard()">
+    </mat-form-field>
+  </header>
+
+  @if (dashboard()) {
+    <section class="stats">
+      <mat-card><span>Total</span><strong>{{ dashboard().totalAppointments }}</strong></mat-card>
+      <mat-card><span>Booked</span><strong>{{ dashboard().booked }}</strong></mat-card>
+      <mat-card><span>Arrived</span><strong>{{ dashboard().arrived }}</strong></mat-card>
+      <mat-card><span>Done</span><strong>{{ dashboard().done }}</strong></mat-card>
+      <mat-card><span>Cancelled</span><strong>{{ dashboard().cancelled }}</strong></mat-card>
+      <mat-card><span>Late</span><strong>{{ dashboard().lateArrivals }}</strong></mat-card>
+    </section>
+  }
+</section>

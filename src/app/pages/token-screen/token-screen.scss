@@ -1,0 +1,174 @@
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px;
+  display: grid;
+  gap: 16px;
+}
+
+mat-card {
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.current-token {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #f3fbf8;
+  border: 2px solid #1b9c85;
+}
+
+.current-token span {
+  color: #1b6b5f;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.current-token strong {
+  display: block;
+  font-size: 92px;
+  line-height: 1;
+  color: #1b9c85;
+}
+
+.current-token p {
+  margin: 8px 0 0;
+  font-size: 24px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.legend span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.legend-current {
+  background: #dff7ee;
+  color: #13775f;
+}
+
+.legend-waiting {
+  background: #e4f0ff;
+  color: #2359a6;
+}
+
+.legend-not-arrived {
+  background: #fff1cf;
+  color: #835700;
+}
+
+.legend-done {
+  background: #e6e9ed;
+  color: #64707d;
+}
+
+.token-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.token-card {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+.token-card strong {
+  font-size: 42px;
+  line-height: 1;
+}
+
+.token-card p {
+  margin: 6px 0;
+  font-weight: 700;
+}
+
+.token-card span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.token-card small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #835700;
+}
+
+.token-card small mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.token-card.current {
+  background: #dff7ee;
+  border-color: #1b9c85;
+  color: #13775f;
+}
+
+.token-card.arrived-waiting {
+  background: #e4f0ff;
+  border-color: #6aa8ff;
+  color: #2359a6;
+}
+
+.token-card.not-arrived {
+  background: #fff7df;
+  border-color: #ffd36e;
+  color: #835700;
+}
+
+.token-card.done {
+  background: #e6e9ed;
+  border-color: #aab3bd;
+  color: #64707d;
+}
+
+.token-card.cancelled {
+  background: #ffe5e5;
+  border-color: #d46a6a;
+  color: #8e3030;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  min-height: 160px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #607080;
+}
+
+.empty-state mat-icon {
+  font-size: 46px;
+  width: 46px;
+  height: 46px;
+}
+
+@media (max-width: 960px) {
+  .filters,
+  .token-grid {
+    grid-template-columns: 1fr;
+  }
+}
